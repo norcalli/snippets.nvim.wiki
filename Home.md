@@ -33,3 +33,13 @@ $0
 let &cpoptions = s:save_cpo
 unlet s:save_cpo]],
 ```
+
+## Random color
+
+This gives a random color in hex format:
+
+```lua
+randcolor = function()
+  return format("#%06X", math.floor(math.random() * 0xFFFFFF))
+end;
+```
