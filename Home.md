@@ -1,3 +1,5 @@
+# Gallery
+
 Here's a gallery of snippets that illustrate the awesome power of this fully operational snippet plugin.
 
 ## Lua function support in snippets
