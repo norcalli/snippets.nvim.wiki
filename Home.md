@@ -51,3 +51,15 @@ This uses the `force_comment()` utility function to turn this line into a filety
 ```lua
 copyright = require'snippets.utils'.force_comment [[Copyright (C) Foo Bar ${=os.date("%Y")}]];
 ```
+
+## Lua `for` loop with matching indentation
+
+This uses the `match_indentation()` utility function which indents your snippet correctly.
+It also uses default values for variables (`i` for `$1`, `v` for `$2`, `t` for `$3`).
+
+```lua
+["for"] = require'snippets.utils'.match_indentation [[
+for ${1:i}, ${2:v} in ipairs(${3:t}) do
+    $0
+end]]
+```
