@@ -43,3 +43,11 @@ randcolor = function()
   return format("#%06X", math.floor(math.random() * 0xFFFFFF))
 end;
 ```
+
+## Copyright comment line
+
+This uses the `force_comment()` utility function to turn this line into a filetype-specific comment:
+
+```lua
+copyright = require'snippets.utils'.force_comment [[Copyright (C) Foo Bar ${=os.date("%Y")}]];
+```
