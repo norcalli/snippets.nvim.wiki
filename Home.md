@@ -60,6 +60,12 @@ function match_indentation(s)
 end
 function expand_with_indentation(s) return require'snippets'.expand_at_cursor(match_indentation(s))
 ```
+It also works if you apply the built-in function *before* passing the snippet:
+```lua
+local snippet_text = item.textEdit and (item.textEdit.newText .. suffix) or (item.insertText .. suffix)
+local snippet = snippets.u.match_indentation(snippet_text)
+snippets.expand_at_cursor(snippet)
+```
 
 ## Random color
 
