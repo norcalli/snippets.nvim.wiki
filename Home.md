@@ -59,3 +59,12 @@ This uses the `force_comment()` utility function to turn this line into a filety
 ```lua
 copyright = require'snippets.utils'.force_comment [[Copyright (C) Foo Bar ${=os.date("%Y")}]];
 ```
+
+## Applying transformations to placeholders
+
+This takes the text entered for `$1`, strips everything before the final `.` (if there is one), and uses the result as the default text for `$2`:
+
+```lua
+req = [[local ${2:${1|S.v:match"([^.()]+)[()]*$"}} = require '$1']];
+```
+Note the use of `S.v` for the text entered for `$1`.
