@@ -41,6 +41,25 @@ To have a multi-line snippet automatically match the surrounding indentation, yo
 ["for"] = require'snippets'.u.match_indentation "for ${1:i} = 0, $2 do\n  $0\nend",
 ```
 
+Note that this only works at the time of definition. If you want to apply this during expansion (i.e., if you pass in snippets from another source such as LSP completion), you can use
+```lua
+function line_indent()
+  return vim.api.nvim_get_current_line():match("^%s+") or ""
+end
+function match_indentation(s)
+  assert(type(s) == 'string')
+  local lines = vim.split(s, '\n', true)
+  for i, line in ipairs(lines) do
+    if i == 2 then
+      lines[i] = "${-1=line_indent()}"..line
+    elseif i > 2 then
+      lines[i] = "${-1}"..line
+    end
+  end
+  return table.concat(lines, '\n')
+end
+function expand_with_indentation(s) return require'snippets'.expand_at_cursor(match_indentation(s))
+```
 
 ## Random color
 
