@@ -73,3 +73,21 @@ This takes the text entered for `$1`, strips everything before the final `.` (if
 req = [[local ${2:${1|S.v:match"([^.()]+)[()]*$"}} = require '$1']];
 ```
 Note the use of `S.v` for the text entered for `$1`.
+
+Here's an example that uses a lua function to autogenerate a numbered list with up to a number (e.g., for Markdown):
+```lua
+function snippet_make_list(n)
+  n = tonumber(n) or 0
+  if n == 0 then
+    return ""
+  end
+  local r = {}
+  for i = 1, n do
+    r[i] = format("%d. ", i)
+  end
+  return concat(r, '\n')
+end
+```
+```
+list = [[${1|snippet_make_list(S.v)}]];
+```
