@@ -91,3 +91,8 @@ end
 ```
 list = [[${1|snippet_make_list(S.v)}]];
 ```
+
+You can of course call neovim API functions. The following snippet inserts the current line number at the cursor:
+```
+line = [[${=tostring(vim.api.nvim_win_get_cursor(0)[1])}]];
+```
