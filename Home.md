@@ -74,7 +74,7 @@ req = [[local ${2:${1|S.v:match"([^.()]+)[()]*$"}} = require '$1']];
 ```
 Note the use of `S.v` for the text entered for `$1`.
 
-Here's an example that uses a lua function to autogenerate a numbered list with up to a number (e.g., for Markdown):
+Here's an example that uses a lua function to autogenerate a numbered list up to a specified number (e.g., for Markdown):
 ```lua
 function snippet_make_list(n)
   n = tonumber(n) or 0
@@ -92,7 +92,44 @@ end
 list = [[${1|snippet_make_list(S.v)}]];
 ```
 
-You can of course call neovim API functions. The following snippet inserts the current line number at the cursor:
+A more practical example (courtesy of @sunjon) is the following, which generates a Markdown table head from a comma-delimited list of headings (entered as a single placeholder text):
+```lua
+function make_table(csv)
+  local str = "|"
+  local headers_complete = false
+  local headers = {}
+
+  for cell in csv:gmatch('([^,]+)') do
+    -- match and remove EOL char
+    if cell:sub(-1) == '.' then
+      cell = cell:sub(1, -2)
+      headers_complete = true
+    end
+
+    -- capitalize each word
+    cell = string.gsub(" "..cell, "%W%l", string.upper):sub(2)
+
+    str = str .. string.format(" %s |", cell)
+    headers[#headers+1] = cell:len()
+
+    -- build the header separator
+    if headers_complete then
+      str = str .. '\n|'
+      for i=1, #headers do
+        str = str .. string.format(" %s |", string.rep('-', headers[i]))
+      end
+      str = str .. '\n|'
+    end
+  end
+  return str
+end
 ```
+
+```lua
+tbl = [[${1|make_table(S.v)}]];
+```
+
+You can of course call neovim API functions. The following snippet inserts the current line number at the cursor:
+```lua
 line = [[${=tostring(vim.api.nvim_win_get_cursor(0)[1])}]];
 ```
