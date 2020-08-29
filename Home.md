@@ -92,7 +92,7 @@ end
 list = [[${1|snippet_make_list(S.v)}]];
 ```
 
-A more practical example (courtesy of @sunjon) is the following, which generates a Markdown table head from a comma-delimited list of headings (entered as a single placeholder text):
+A more practical example (courtesy of @sunjon_) is the following, which generates a Markdown table head from a comma-delimited list of headings (entered as a single placeholder text):
 ```lua
 function make_table(csv)
   local str = "|"
@@ -127,6 +127,55 @@ end
 
 ```lua
 tbl = [[${1|make_table(S.v)}]];
+```
+
+The following snippet (courtesy @smolck) inserts a list of strings:
+
+```lua
+function create_list_of_strings(input)
+  local str = ''
+  local function wrap_quotes(x) return "'" .. x .. "'" end
+  for item, _ in input:gmatch('([%s%w%.%_]+),') do
+    local str_end = (' '):rep(vim.bo.shiftwidth) .. wrap_quotes(item)
+    if str == '' then
+      str = str .. str_end
+    else
+      str = str .. ',\n' .. str_end
+    end
+  end
+
+  return str
+end
+```
+
+```lua
+slist = [[
+local $1 = {
+${2|create_list_of_strings(S.v)}
+}
+]]
+```
+
+Similarly, for generating enums or lists of arguments:
+```lua
+function snippets_ngen(pattern, count, sep)
+  local start, finish = count:match("(%d)%s*,%s*(%d+)")
+  if start then
+    start = tonumber(start)
+    finish = tonumber(finish)
+  else
+    start = 1
+    finish = tonumber(count) or 1
+  end
+  local R = {}
+  for i = start, finish do
+    insert(R, pattern:format(i))
+  end
+  return concat(R, sep)
+end
+
+```lua
+ngen = [[${1|""}${2|""}${3:,|""}${|snippets_ngen(S[1], S[2], S[3])}]];
 ```
 
 You can of course call neovim API functions. The following snippet inserts the current line number at the cursor:
