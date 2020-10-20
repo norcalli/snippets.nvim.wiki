@@ -182,3 +182,9 @@ You can of course call neovim API functions. The following snippet inserts the c
 ```lua
 line = [[${=tostring(vim.api.nvim_win_get_cursor(0)[1])}]];
 ```
+
+And this one expands a value using the unamed register's (where a yank goes) contents:
+```lua
+cljv = [[JSON.stringify(${=vim.fn.getreg('"')}, null, 2);]];
+
+```
